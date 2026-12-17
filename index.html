@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unterrichtsmaterialien</title>
+
+<style>
+:root {
+    --bg: #ffffff;
+    --text: #222222;
+    --box: #f5f6f7;
+    --border: #dddddd;
+    --physics: #28649b;
+    --math: #348052;
+}
+
+body.dark {
+    --bg: #181a1d;
+    --text: #eeeeee;
+    --box: #25292e;
+    --border: #41464d;
+    --physics: #82b8eb;
+    --math: #83c99b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.2s, color 0.2s;
+}
+
+header {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: var(--text);
+    opacity: 0.7;
+}
+
+button {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--box);
+    color: var(--text);
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.columns {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+h2 {
+    padding-bottom: 12px;
+    border-bottom: 3px solid;
+    font-size: 24px;
+}
+
+.physics h2 {
+    color: var(--physics);
+    border-color: var(--physics);
+}
+
+.math h2 {
+    color: var(--math);
+    border-color: var(--math);
+}
+
+.topic-list {
+    display: grid;
+    gap: 10px;
+}
+
+.topic {
+    display: block;
+    padding: 14px;
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-left: 4px solid;
+    border-radius: 5px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.physics .topic {
+    border-left-color: var(--physics);
+}
+
+.math .topic {
+    border-left-color: var(--math);
+}
+
+.topic:hover {
+    background: var(--border);
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 18px;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Unterrichtsmaterialien</h1>
+        <div class="subtitle">Wähle ein Themengebiet.</div>
+    </div>
+
+    <button onclick="toggleMode()" id="modeButton">
+        🌙 Dark Mode
+    </button>
+</header>
+
+<main class="columns">
+
+    <section class="physics">
+        <h2>Physik</h2>
+        <div class="topic-list" id="physics"></div>
+    </section>
+
+    <section class="math">
+        <h2>Mathematik</h2>
+        <div class="topic-list" id="math"></div>
+    </section>
+
+</main>
+
+<script>
+const physicsTopics = [
+    "Optik",
+    "Kraft und ihre Wirkungen",
+    "Kraftumformende Einrichtungen",
+    "Arbeit, Leistung, Energie",
+    "Wärmelehre",
+    "Elektrische Ladung",
+    "Elektrische Stromkreise",
+    "Magnetismus und Elektromagnetismus",
+    "Kinematik",
+    "Dynamik",
+    "Schwingungen",
+    "Wellen",
+    "Felder",
+    "Quantenobjekte",
+    "Atome",
+    "Radioaktivität"
+];
+
+const mathTopics = [
+    "Zahlbereiche",
+    "Terme und Gleichungen",
+    "Proportionalität",
+    "Funktionen",
+    "Kombinatorik",
+    "Statistik",
+    "Stochastik",
+    "Ebene Geometrie",
+    "Raumgeometrie",
+    "Analytische Geometrie"
+];
+
+function createTopics(elementId, topics, folder) {
+    const container = document.getElementById(elementId);
+
+    topics.forEach((topic, index) => {
+        const link = document.createElement("a");
+        link.className = "topic";
+        link.textContent = topic;
+
+        const slug = [
+            "optik",
+            "kraft-und-ihre-wirkungen",
+            "kraftumformende-einrichtungen",
+            "arbeit-leistung-energie",
+            "waermelehre",
+            "elektrische-ladung",
+            "elektrische-stromkreise",
+            "magnetismus-und-elektromagnetismus",
+            "kinematik",
+            "dynamik",
+            "schwingungen",
+            "wellen",
+            "felder",
+            "quantenobjekte",
+            "atome",
+            "radioaktivitaet"
+        ];
+
+        const mathSlug = [
+            "zahlbereiche",
+            "terme-und-gleichungen",
+            "proportionalitaet",
+            "funktionen",
+            "kombinatorik",
+            "statistik",
+            "stochastik",
+            "ebene-geometrie",
+            "raumgeometrie",
+            "analytische-geometrie"
+        ];
+
+        const filename = folder === "physik"
+            ? slug[index]
+            : mathSlug[index];
+
+        link.href = folder + "/" + filename + ".html";
+        container.appendChild(link);
+    });
+}
+
+createTopics("physics", physicsTopics, "physik");
+createTopics("math", mathTopics, "mathematik");
+
+function toggleMode() {
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    document.getElementById("modeButton").textContent =
+        dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+    localStorage.setItem("darkMode", dark);
+}
+
+if (localStorage.getItem("darkMode") === "true") {
+    document.body.classList.add("dark");
+    document.getElementById("modeButton").textContent = "☀️ Light Mode";
+}
+</script>
+
+</body>
+</html>
