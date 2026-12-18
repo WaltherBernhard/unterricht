@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Induktion in einer Spule | Physik</title>
+<style>
+:root {
+    --bg: #ffffff;
+    --text: #222222;
+    --box: #f5f6f7;
+    --border: #dddddd;
+    --physics: #28649b;
+}
+body.dark {
+    --bg: #181a1d;
+    --text: #eeeeee;
+    --box: #25292e;
+    --border: #41464d;
+    --physics: #82b8eb;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+header, main { max-width: 1000px; margin: auto; }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+h1 { font-size: 30px; margin: 0; color: var(--physics); }
+.subtitle { margin-top: 8px; opacity: 0.7; }
+button {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--box);
+    color: var(--text);
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+.back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: var(--physics);
+    text-decoration: none;
+}
+.back:hover { text-decoration: underline; }
+h2 { font-size: 21px; margin-bottom: 18px; }
+.topic {
+    display: block;
+    padding: 22px;
+    background: var(--box);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--physics);
+    border-radius: 5px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 17px;
+}
+.topic:hover { background: var(--border); }
+@media (max-width: 650px) {
+    body { padding: 18px; }
+    header { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Induktion in einer Spule</h1>
+        <div class="subtitle">Physik · Magnetismus und Elektromagnetismus</div>
+    </div>
+    <button onclick="toggleMode()" id="modeButton">🌙 Dark Mode</button>
+</header>
+
+<main>
+    <a class="back" href="../elektromagnetische-induktion(1).html">
+        ← Zurück zu Elektromagnetische Induktion
+    </a>
+
+    <h2>Experiment</h2>
+    <a class="topic" href="../experiment-induktion-spule.html">
+        Experiment: Induktion in einer Spule
+    </a>
+</main>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    document.getElementById("modeButton").textContent =
+        dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+    localStorage.setItem("darkMode", dark);
+}
+if (localStorage.getItem("darkMode") === "true") {
+    document.body.classList.add("dark");
+    document.getElementById("modeButton").textContent = "☀️ Light Mode";
+}
+</script>
+</body>
+</html>
